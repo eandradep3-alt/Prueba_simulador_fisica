@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador MRU/MRUA</title>
+  <link rel="stylesheet" href="../simulador-carro(MRU)/carro.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <h1>Simulador del Carro</h1>
+
+  <h2 id="tipoMovimiento">MRU y MRUA</h2>
+  <button id="btnManual" onclick="abrirManual()">📖 Manual de usuario</button>
+
+  <div id="datosMovimiento">
+
+  <p>Tiempo: 0 s</p>
+  <p>Posición: 0 m</p>
+  <p>Velocidad: 0 m/s</p>
+  <p>Aceleración: 0 m/s²</p>
+
+</div>
+
+<!--Manuel de Usuario-->
+<!-- MANUAL DE USUARIO -->
+<div id="manual" class="modal">
+
+    <div class="contenidoManual">
+
+        <span class="cerrar" onclick="cerrarManual()">&times;</span>
+        <h2>Manual de usuario</h2>
+        <h3>1. Ingreso de datos</h3>
+        <p>Ingrese los valores de los siguientes parámetros:</p>
+        <ul>
+            <li>Posición inicial (m)</li>
+            <li>Velocidad inicial (m/s)</li>
+            <li>Aceleración (m/s²)</li>
+            <li>Tiempo total (s)</li>
+        </ul>
+        <h3>2. Ejecutar simulación</h3>
+        <p>Presione <b>Iniciar</b> para comenzar el movimiento del vehículo.</p>
+        <p>Durante la simulación, los parámetros permanecerán bloqueados para evitar modificaciones que alteren la ejecución.</p>
+        <h3>3. Panel de datos</h3>
+        <p>En la esquina superior izquierda se muestra un panel con la información del movimiento en tiempo real:</p>
+
+        <ul>
+            <li>Tiempo transcurrido (s)</li>
+            <li>Posición (m)</li>
+            <li>Velocidad (m/s)</li>
+            <li>Aceleración (m/s²)</li>
+        </ul>
+
+        <p>Estos valores se actualizan automáticamente durante toda la simulación.</p>
+        <h3>4. Finalización</h3>
+        <p>Al finalizar la simulación:</p>
+
+        <ul>
+            <li>El vehículo permanecerá en su posición final.</li>
+            <li>Los parámetros se habilitarán nuevamente para ingresar nuevos valores y ejecutar otra simulación.</li>
+        </ul>
+
+        <h3>5. Botón Pausar</h3>
+        <p>Detiene temporalmente la simulación.</p>
+        <p>Para continuar la ejecución, presione nuevamente <b>Iniciar</b>.</p>
+        <h3>6. Botón Reiniciar</h3>
+        <p>Cancela la simulación actual, limpia las gráficas y restablece el simulador para iniciar una nueva ejecución.</p>
+        <h3>7. Gráficas</h3>
+
+        <p>El botón <b>Ver/Ocultar gráficas</b> permite visualizar u ocultar las siguientes gráficas:</p>
+
+        <ul>
+            <li>Posición vs Tiempo</li>
+            <li>Velocidad vs Tiempo</li>
+            <li>Aceleración vs Tiempo</li>
+        </ul>
+
+        <p>Las gráficas se actualizan automáticamente durante la simulación.</p>
+
+        <h3>8. Botón Cerrar (✖)</h3>
+
+        <p>Presione el botón <b>✖</b> ubicado en la esquina superior del manual para cerrarlo y regresar a la vista principal del simulador.</p>
+
+        <p>Para volver a visualizar el manual, presione nuevamente el botón <b>Manual de usuario</b>.</p>
+
+    </div>
+
+</div>
+  <!-- CONTROLES -->
+
+<div class="controles">
+
+  <!-- POSICIÓN -->
+
+  <div class="control">
+    <label>Posición inicial (m)</label>
+    <input type="number" id="x0" value="0" oninput="sincronizarInputX0()">
+  </div>
+
+
+  <!-- VELOCIDAD -->
+
+  <div class="control">
+    <label>Velocidad inicial (m/s)</label>
+    <input type="number"id="v0" value="5" oninput="sincronizarInputV0()">
+  </div>
+
+
+  <!-- ACELERACIÓN -->
+
+  <div class="control">
+    <label>Aceleración (m/s²)</label>
+    <input type="number" id="a"value="1" oninput="sincronizarInputA()">
+  </div>
+
+
+  <!-- TIEMPO -->
+  <div class="control">
+    <label>Tiempo total (s)</label>
+    <input type="number" id="t" value="10" oninput="sincronizarInputT()">
+  </div>
+
+</div>
+
+  <!-- BOTONES -->
+
+  <button onclick="iniciar()">Iniciar</button>
+  <button onclick="pausar()">Pausar</button>
+  <button onclick="reiniciar()">Reiniciar</button>
+  <button onclick="toggleGrafica()">Ver/Ocultar gráficas</button>
+  <br><br>
+
+  <!-- ESCENA -->
+
+<div id="escena">
+
+  <!-- CARRO -->
+  <img id="objeto" src="img/carro.png" alt="Carro">
+
+  <!-- REGLA -->
+<div id="regla">
+
+    <span class="inicio" style="left:0%">-400</span>
+    <span style="left:6.25%">-350</span>
+    <span style="left:12.5%">-300</span>
+    <span style="left:18.75%">-250</span>
+    <span style="left:25%">-200</span>
+    <span style="left:31.25%">-150</span>
+    <span style="left:37.5%">-100</span>
+    <span style="left:43.75%">-50</span>
+    <span style="left:50%">0</span>
+    <span style="left:56.25%">50</span>
+    <span style="left:62.5%">100</span>
+    <span style="left:68.75%">150</span>
+    <span style="left:75%">200</span>
+    <span style="left:81.25%">250</span>
+    <span style="left:87.5%">300</span>
+    <span style="left:93.75%">350</span>
+    <span class="fin" style="left:100%">400</span>
+
+</div>
+
+</div>
+
+  <!-- GRÁFICAS -->
+
+<div id="contenedorGraficas" class="oculto">
+
+  <div class="graficaBox">
+    <h3>Posición vs Tiempo</h3>
+    <canvas id="graficaPosicion"></canvas>
+  </div>
+
+  <div class="graficaBox">
+    <h3>Velocidad vs Tiempo</h3>
+    <canvas id="graficaVelocidad"></canvas>
+  </div>
+
+  <div class="graficaBox">
+    <h3>Aceleración vs Tiempo</h3>
+    <canvas id="graficaAceleracion"></canvas>
+  </div>
+
+</div>
+
+  <!-- SCRIPT -->
+
+  <script src="carro.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador MRU/MRUA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero">
+  <h2>Simuladores de Cinemática</h2>
+  <p> Aprende el comportamiento interactuando sobre el 
+    y observando como se comporta cuando  se ajusta algún control  </p>
+</section>
+
+<section class="contenedor">
+
+  <!-- CARRO -->
+<a href="../simulador-carro(MRU)/simulador_carro.html"class="linkCard">
+
+<div class="card">
+
+  <img class="previewCard" src="../simulador-carro(MRU)/img/preview-carro.jpg" alt="MRU MRUA">
+
+    <h3>Carro MRU/MRUA</h3>
+
+    <p>
+      Simulador interactivo para analizar
+      movimiento rectilíneo uniforme y
+      uniformemente acelerado.
+    </p>
+
+    <div class="botonEntrar">
+      Entrar
+    </div>
+
+  </div>
+
+</a>
+
+<!-- CAÍDA LIBRE -->
+
+<a href="../simulador-caida-libre/caida.html" class="linkCard">
+
+<div class="card">
+
+<img class="previewCard" src="../simulador-caida-libre/img/preview-caida.jpeg" alt="Caída libre">
+
+  <h3>Caída libre</h3>
+
+  <p>
+    Simulador interactivo para analizar
+    el movimiento de caída libre y el
+    efecto de la gravedad.
+  </p>
+
+  <div class="botonEntrar">
+    Entrar
+  </div>
+
+</div>
+
+</a>
+
+
+  <!-- TIRO PARABÓLICO -->
+
+<a href="../simulador-tiro/tiro.html"class="linkCard">
+
+<div class="card">
+
+<img class="previewCard" src="../simulador-tiro/img/preview-tiro.jpg" alt="Tiro parabólico">
+
+  <h3>Tiro parabólico</h3>
+
+  <p>
+    Simulador interactivo para estudiar
+    trayectorias y movimiento parabólico
+    en dos dimensiones.
+  </p>
+
+  <div class="botonEntrar">
+    Entrar
+  </div>
+
+</div>
+
+</a>
+
+</section>
+  
+
+
+<!-- CONCEPTOS-->
+<section class="conceptos">
+
+  <h2>Conceptos</h2>
+
+  <!-- MRU -->
+
+  <button onclick="toggle('mru')">
+    ¿Qué es MRU?
+  </button>
+
+ <div id="mru" class="oculto conceptoBox">
+
+ <h3>Movimiento Rectilíneo Uniformemente(MRU)</h3>
+
+<p>
+    El Movimiento Rectilíneo Uniforme (MRU) es un tipo de movimiento en el que un objeto se desplaza en línea recta
+    con velocidad constante, es decir, sin aceleración.
+  </p>
+
+  <p>
+    <b>Se compone de tres ideas clave:</b>
+  </p>
+
+  <ul>
+    <li><b>Movimiento:</b> Un cuerpo tiene movimiento si cambia de posición con el tiempo.</li>
+
+    <li><b>Rectilíneo:</b> El movimiento ocurre en una trayectoria en línea recta.</li>
+
+    <li><b>Uniforme:</b> El objeto recorre distancias iguales en tiempos iguales, manteniendo velocidad constante.</li>
+  </ul>
+
+  <p>
+    <b>Ejemplo:</b><br>
+    Un automóvil que se mueve en una carretera recta en un solo sentido,
+    manteniendo la misma velocidad sin acelerar ni frenar.
+  </p>
+
+   <p>
+    <b>Formula:</b><br>
+   </p>
+  
+  <div class="formula">
+    x = x₀ + v·t
+  </div>
+
+    <p><b>Video explicativo:</b><br></p>
+
+     <iframe src="https://www.youtube.com/embed/xMaPulpGANI" allowfullscreen> </iframe>
+  </div>
+
+
+<!-- MRUA -->
+
+<button onclick="toggle('mrua')">¿Qué es MRUA?</button>
+
+<div id="mrua" class="oculto conceptoBox">
+
+  <h3>Movimiento Rectilíneo Uniformemente Acelerado (MRUA)</h3>
+
+  <p>
+    El Movimiento Rectilíneo Uniformemente Acelerado (MRUA) ocurre cuando un objeto se mueve en línea recta
+    con una aceleración constante, lo que provoca cambios uniformes en su velocidad.
+  </p>
+
+  <p>
+    <b>Se caracteriza por:</b>
+  </p>
+
+  <ul>
+    <li><b>Movimiento:</b> Cambio de posición con el tiempo.</li>
+    <li><b>Rectilíneo:</b> Trayectoria en línea recta.</li>
+    <li><b>Acelerado:</b> La velocidad cambia de forma constante.</li>
+  </ul>
+
+  <p>
+    <b>Ejemplo:</b><br>
+    Un automóvil que acelera en una carretera recta aumentando su velocidad de forma constante.
+  </p>
+
+<p><b>Fórmulas:</b></p>
+
+<p><b>Posición:</b></p>
+<div class="formula">
+  x = x₀ + v₀·t + ½·a·t²
+</div>
+
+<p><b>Velocidad:</b></p>
+<div class="formula">
+  v = v₀ + a·t
+</div>
+
+  <p><b>Video explicativo:</b></p>
+
+  <iframe 
+    src="https://www.youtube.com/embed/USFdbyGp8w8"
+    allowfullscreen>
+  </iframe>
+
+</div>
+
+</section>
+<script src="../simulador-carro(MRU)/carro.js"></script>
+</body>
+
+
+
+</section>

@@ -1,0 +1,107 @@
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#d6ecff;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.panel{
+    width:90%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+input{
+    width:90px;
+    padding:8px;
+    margin:10px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#0077ff;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055cc;
+}
+
+.escenario{
+    position:relative;
+    width:1100px;
+    height:600px;
+    margin:30px auto;
+    overflow:hidden;
+    border-radius:20px;
+    border:5px solid #333;
+
+    background:url("img/fondo.png") center/cover;
+}
+
+.suelo{
+    position:absolute;
+    width:100%;
+    height:100px;
+    background:#2f8f2f;
+    bottom:0;
+}
+
+.objeto{
+    position:absolute;
+    width:110px;
+    left:50%;
+    transform:translateX(-50%);
+    top:50px;
+}
+
+.info{
+    font-size:20px;
+    font-weight:bold;
+}
+
+canvas{
+    background:white;
+    border:2px solid black;
+    border-radius:10px;
+    margin-top:30px;
+}
+
+#escenario{
+    width: 400px;
+    height: 600px;
+    border: 3px solid black;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+#fondo{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+}
+
+#piedra{
+    width: 100px;
+    position: absolute;
+    top: 20px;
+
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+

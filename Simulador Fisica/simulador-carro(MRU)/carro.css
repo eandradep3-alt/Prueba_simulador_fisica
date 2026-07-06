@@ -1,0 +1,325 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f5f5f5;
+}
+
+/* ===================================== */
+/* TÍTULO PRINCIPAL */
+/* ===================================== */
+
+h1 {
+
+  background: linear-gradient(to right, #87ceeb);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+
+}
+
+/* ENCABEZADO */
+.header {
+  background: linear-gradient(to right, #1e3c72, #2a5298);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+
+/* Zona de animación */
+#escena {
+  width: 100%; /* Ocupa todo el ancho */
+  height: 260px;   /* Altura de la carretera */
+ background-image: url("../simulador-carro(MRU)/img/Carretera.png");
+  background-size: cover; /* La carretera cubre todo el fondo */
+  background-position: center;
+  position: relative;  /* IMPORTANTE: Para posicionar el carro adentro */
+  overflow: hidden;
+  border-top: 2px solid #333;
+  border-bottom: 2px solid #333;
+}
+
+/* El Carro */
+#objeto {
+  width: 110px; /* Ajusta el tamaño de tu carro */
+  position: absolute; /* Se posiciona respecto a #escena */
+  bottom: 40px;/* ¡AQUÍ AJUSTAS QUÉ TAN ARRIBA DE LA CARRETERA ESTÁ! */
+  left: 0px; /* IMPORTANTE: empieza en 0 */ /* Posición inicial en X */
+}
+
+#regla {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: rgba(255,255,255,0.8);
+}
+
+/* NÚMEROS */
+
+#regla span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: bold;
+  bottom: 5px;
+}
+
+/* Rayitas */
+
+#regla span::before {
+  content: "|";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#regla .inicio{
+    transform: translateX(0%);
+}
+
+#regla .fin{
+    transform: translateX(-100%);
+}
+
+/* ===================================== */
+/* GRÁFICAS */
+/* ===================================== */
+
+#contenedorGraficas {
+
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+
+}
+
+
+/* CADA GRÁFICA */
+
+.graficaBox {
+
+  background: white;
+  width:320px;
+  max-width:95%;
+  padding:10px;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  text-align:center;
+
+}
+
+
+/* TAMAÑO DE LOS CANVAS */
+
+#graficaPosicion,
+#graficaVelocidad,
+#graficaAceleracion {
+
+  width: 280px !important;
+  height: 180px !important;
+
+}
+
+/* CONTENEDOR GENERAL */
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 20px;
+
+}
+
+
+/* CADA CONTROL */
+
+.control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+}
+
+
+/* BARRAS */
+
+.control input[type="range"] {
+  width: 120px;
+
+}
+
+
+/* INPUTS NUMÉRICOS */
+
+.control input[type="number"] {
+  width: 60px;
+  margin-top: 5px;
+  text-align: center;
+
+}
+
+/* Saber si es MRU y MRUA*/
+/* ===================================== */
+/* TIPO DE MOVIMIENTO */
+/* ===================================== */
+
+#tipoMovimiento {
+
+  background: #1e3c72;
+  color: white;
+
+  padding: 8px 15px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  font-weight: bold;
+
+  width: fit-content;
+
+  margin: 10px auto;
+
+  text-align: center;
+
+}
+
+
+
+/* ===================================== */
+/* PANEL DE DATOS */
+/* ===================================== */
+
+#datosMovimiento {
+
+  background: white;
+  width: 180px;
+  max-width: 90%;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  border-left: 6px solid #1e3c72;
+  margin-left: 20px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  font-size: 14px;
+  font-weight: bold;
+
+}
+
+
+/* TEXTO DENTRO DEL PANEL */
+
+#datosMovimiento p {
+  margin: 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+
+}
+
+
+/*MANUAL DE USUARIO*/
+
+
+#btnManual{
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    background:#1e3c72;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:bold;
+    z-index:1000;
+
+}
+
+#btnManual:hover{
+    background:#2a5298;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.55);
+}
+
+.contenidoManual{
+
+    position: relative;
+    background:white;
+    width:90%;
+    max-width:800px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:12px;
+    max-height:85vh;
+    overflow-y:auto;
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+
+}
+.contenidoManual h2{
+
+    text-align:center;
+
+    color:#1e3c72;
+
+}
+
+.contenidoManual h3{
+
+    color:#1e3c72;
+
+    margin-top:18px;
+
+}
+
+.contenidoManual p{
+
+    text-align:justify;
+
+    line-height:1.6;
+
+}
+
+.contenidoManual li{
+
+    margin-bottom:8px;
+
+}
+
+.cerrar{
+
+    position:absolute;
+    top:10px;
+    right:18px;
+    font-size:30px;
+    font-weight:bold;
+    cursor:pointer;
+
+}
+
+.cerrar:hover{
+
+    color:red;
+
+}
+

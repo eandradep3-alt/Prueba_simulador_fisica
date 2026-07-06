@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+
+<title>Simulador Física - Caída Libre</title>
+
+<link rel="stylesheet" href="../simulador-caida-libre/caida.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Simulador de Caída Libre</h1>
+
+<div class="panel">
+
+<label>Altura</label>
+<input type="number" id="altura" value="100">
+
+<label>Masa</label>
+<input type="number" id="masa" value="10">
+
+<label>Velocidad Inicial</label>
+<input type="number" id="velocidadInicial" value="0">
+
+<label>Gravedad</label>
+<input type="number" id="gravedad" value="9.8">
+
+<label>Rebote</label>
+<input type="number" id="rebote" value="0.7" step="0.1">
+
+<br>
+
+<button onclick="iniciar()">Iniciar</button>
+<button onclick="pausar()">Pausar</button>
+<button onclick="reiniciar()">Reiniciar</button>
+
+</div>
+
+<div class="escenario">
+
+<img src="img/piedra.png" id="piedra" class="objeto">
+
+<div class="suelo"></div>
+
+</div>
+
+<div class="info">
+
+<p>Tiempo: <span id="tiempoTexto">0</span> s</p>
+
+<p>Velocidad: <span id="velocidadTexto">0</span> m/s</p>
+
+<p>Altura: <span id="alturaTexto">0</span> m</p>
+
+<p>Energía Potencial: <span id="energiaTexto">0</span> J</p>
+
+<p>Peso: <span id="pesoTexto">0</span> N</p>
+
+</div>
+
+<h2>Gráfica de Altura</h2>
+<canvas id="graficaAltura" width="900" height="400"></canvas>
+
+<h2>Gráfica de Velocidad</h2>
+<canvas id="graficaVelocidad" width="900" height="400"></canvas>
+
+<script src="caida.js"></script>
+
+</body>
+</html>
